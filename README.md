@@ -1,6 +1,6 @@
 # 个人网站
 
-基于 **Hugo** 重构的个人网站，采用极简刊物排版与非结构网格美学（Swiss Editorial × Computational Mesh），完整迁移了原个人站点的 13 篇技术/读书博客、54 篇技术笔记（CFD / Math / Programming / Tool）、在线工具（`massif.js`）及个人简历与论文列表。
+基于 **Hugo** 重构的个人网站，采用极简刊物排版与非结构网格美学（Swiss Editorial × Computational Mesh）。
 
 ## 本地预览
 
