@@ -1,0 +1,28 @@
+---
+title: "Reynolds Stress in Coding"
+date: "2020-09-05"
+domain: "CFD"
+summary: "The formula on which the implementation of Reynolds stress in coding is based on is"
+math: true
+---
+
+<p>The formula on which the implementation of Reynolds stress in coding
+is based on is</p>
+<p><span class="math display">\[
+\begin{aligned}
+\langle U_i U_j \rangle &amp;= \langle ( \langle U_i \rangle + u_i ) (
+\langle U_j \rangle + u_j ) \rangle \\
+&amp;= \langle \langle U_i \rangle \langle U_j \rangle + u_i \langle U_j
+\rangle + \langle U_i \rangle u_j + u_i u_j \rangle \\
+&amp;= \langle U_i \rangle \langle U_j \rangle + \langle u_i u_j \rangle
+\end{aligned}
+\]</span></p>
+<p>Therefore, the implementation of Reynolds stress is similar to the
+time averaging of the velocity. <span class="math inline">\(\langle U_i
+U_j \rangle\)</span> is the new target. The implementation would be</p>
+<p><span class="math display">\[
+\langle u_i u_j \rangle_{n} = \frac{(n-1) \left (\langle U_i
+\rangle_{n-1} \langle U_j \rangle_{n-1}+\langle u_i u_j \rangle_{n-1}
+\right )+\left ( U_i U_j \right )_{n}}{n} - \langle U_i \rangle_{n}
+\langle U_j \rangle_{n}
+\]</span></p>

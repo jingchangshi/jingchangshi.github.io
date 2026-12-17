@@ -1,0 +1,43 @@
+---
+title: "Tmux"
+date: "2021-04-29"
+domain: "Tool"
+summary: "Download sources from Github."
+math: true
+---
+
+<h1 data-number="1" id="basics"><span class="header-section-number">1</span> Basics</h1>
+<h2 data-number="1.1" id="installation"><span class="header-section-number">1.1</span> Installation</h2>
+<p>Download sources from Github.</p>
+<pre><code>mkdir build
+cd build
+LIBEVENT_CORE_CFLAGS="-I$HOME/Softwares/libevent/include" LIBEVENT_CFLAGS="-I$HOME/Softwares/libevent/include" LIBEVENT_CORE_LIBS="-L$HOME/Softwares/libevent/lib -levent_core" LIBEVENT_LIBS="-L$HOME/Softwares/libevent/lib -levent" ../configure --prefix=$HOME/Softwares/tmux-3.2
+make
+make install</code></pre>
+<h2 data-number="1.2" id="manually-reload-config"><span class="header-section-number">1.2</span> Manually Reload Config</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a aria-hidden="true" href="#cb2-1" tabindex="-1"></a><span class="bu">source</span> ~/.tmux.conf</span></code></pre></div>
+<h1 data-number="2" id="advanced"><span class="header-section-number">2</span> Advanced</h1>
+<h2 data-number="2.1" id="update-display"><span class="header-section-number">2.1</span> Update DISPLAY</h2>
+<p>The problem: When you <code>ssh -X</code> into a machine and attach
+to an existing tmux session, the session contains the old $DISPLAY env
+variable. In order the x-server/client to work properly, you have to
+update $DISPLAY after connection. For example, the old $DISPLAY=:0 and
+you need to change to $DISPLAY=localhost:10.0 for my ssh session to
+perform x-forwarding properly.</p>
+<p>The solution: When attaching to tmux session, update $DISPLAY for
+each tmux pane in that session. This is performed by using tmux
+send-keys to the shell, so unfortunately $DISPLAY will not update for
+other active processes (vim, top, etc…) Keep this file in your $PATH, so
+you can run update these panes manually later</p>
+<p>Add to <code>tmux.conf</code>:</p>
+<pre><code>set-hook -g client-attached 'run-shell /bin/update_display.sh'</code></pre>
+<p>Create <code>update_display.sh</code>:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a aria-hidden="true" href="#cb4-1" tabindex="-1"></a><span class="co"># tmux will only send-keys to the following active processes</span></span>
+<span id="cb4-2"><a aria-hidden="true" href="#cb4-2" tabindex="-1"></a><span class="va">shell_grep</span><span class="op">=</span><span class="st">"bash|zsh"</span></span>
+<span id="cb4-3"><a aria-hidden="true" href="#cb4-3" tabindex="-1"></a><span class="co"># Update $DISPLAY for each tmux pane that is currently running one of the $shell_grep processes</span></span>
+<span id="cb4-4"><a aria-hidden="true" href="#cb4-4" tabindex="-1"></a><span class="ex">tmux</span> list-panes <span class="at">-s</span> <span class="at">-F</span> <span class="st">"#{session_name}:#{window_index}.#{pane_index} #{pane_current_command}"</span> <span class="kw">|</span> <span class="dt">\</span></span>
+<span id="cb4-5"><a aria-hidden="true" href="#cb4-5" tabindex="-1"></a>    <span class="fu">grep</span> <span class="at">-E</span> <span class="va">$shell_grep</span><span class="kw">|</span> <span class="dt">\</span></span>
+<span id="cb4-6"><a aria-hidden="true" href="#cb4-6" tabindex="-1"></a>    <span class="fu">cut</span> <span class="at">-f</span> 1 <span class="at">-d</span> <span class="st">" "</span> <span class="kw">|</span> <span class="dt">\</span></span>
+<span id="cb4-7"><a aria-hidden="true" href="#cb4-7" tabindex="-1"></a>    <span class="fu">xargs</span> <span class="at">-I</span> PANE tmux send-keys <span class="at">-t</span> PANE <span class="st">'eval $(tmux showenv -s DISPLAY)'</span> Enter</span></code></pre></div>
+<p>Note: tmux 2.9 does not recognize <code>DISPLAY</code>. You need to
+use tmux 3.2.</p>

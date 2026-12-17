@@ -1,0 +1,19 @@
+---
+title: "OpenFOAM Profiling信息解析绘图可视化"
+date: "2023-04-14T21:09:32+08:00"
+summary: "问题描述 OpenFOAM自带Profiling功能，需要通过controlDict中的关键字打开。 OpenFOAM自带的Profiling功"
+category: "CFD"
+tags: ["CFD", "OpenFOAM", "Python"]
+math: false
+aliases: ["/blog/posts/openfoam_profiling_parser/"]
+---
+<h1 id="问题描述">问题描述</h1><p>OpenFOAM自带Profiling功能，需要通过<code>controlDict</code>中的关键字打开。
+OpenFOAM自带的Profiling功能链接：<a href="https://www.openfoam.com/documentation/guides/latest/api/classFoam_1_1profiling.html#details">OpenFOAM: API Guide v2112 profiling.H File Reference</a>。</p><p><code>controlDict</code>中添加如下关键字后，并行运行OpenFOAM完成后，会在<code>writeInterval</code>标记的时间步处输出profiling信息。</p><pre tabindex="0"><code>profiling
+{
+    active      true;
+    cpuInfo     true;
+    memInfo     true;
+    sysInfo     true;
+}
+</code></pre><p>然后使用<code>profilingSummary</code>可将各进程自己的profiling信息汇总到<code>postProcessing/profiling/[YourTimeStep]/profiling</code>。</p><p>但是这个文件纯文本，内含各个线性系统解法器部分的耗时及其调用关系。
+希望有个脚本可以直接绘制profiling文件内容表述的调用关系并汇总时间开销。</p><h1 id="解决方案">解决方案</h1><p>使用<a href="https://github.com/jingchangshi/OpenFOAMProfilingParser">jingchangshi/OpenFOAMProfilingParser</a>中的Python脚本解析该文件，调用graphviz绘制树状图。</p>

@@ -1,0 +1,16 @@
+---
+title: "HDF5"
+date: "2021-01-19"
+domain: "Programming"
+summary: "When writing an HDF5 dataset in parallel, all MPI processes must participate in the operation (even if a certain MPI process does not have v..."
+math: false
+---
+
+<h1 data-number="1" id="basics"><span class="header-section-number">1</span> Basics</h1>
+<h1 data-number="2" id="advanced"><span class="header-section-number">2</span> Advanced</h1>
+<h2 data-number="2.1" id="mpi"><span class="header-section-number">2.1</span> MPI</h2>
+<h3 data-number="2.1.1" id="write-distributed-data-with-some-procs-not-participated"><span class="header-section-number">2.1.1</span> Write distributed data with
+some procs not participated?</h3>
+<p>When writing an HDF5 dataset in parallel, all MPI processes must
+participate in the operation (even if a certain MPI process does not
+have values to write, it still has to do so.</p>

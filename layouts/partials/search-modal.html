@@ -1,0 +1,82 @@
+<div class="search-backdrop" id="search-backdrop" aria-hidden="true">
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Site search">
+    <div class="search-input-wrap">
+      <input type="search" id="global-search-input" placeholder="搜索文章与技术笔记 (Blog & Notes)..." autocomplete="off">
+      <span class="search-kbd">ESC</span>
+    </div>
+    <div class="search-results" id="global-search-results">
+      <div class="search-empty">输入关键词搜索 13 篇博客与 54 篇技术笔记</div>
+    </div>
+  </div>
+</div>
+<script>
+(function() {
+  const backdrop = document.getElementById('search-backdrop');
+  const input = document.getElementById('global-search-input');
+  const results = document.getElementById('global-search-results');
+  const openBtn = document.getElementById('open-search');
+  let indexData = null;
+
+  async function ensureIndex() {
+    if (indexData) return indexData;
+    try {
+      const res = await fetch('/index.json');
+      indexData = await res.json();
+    } catch (e) {
+      indexData = [];
+    }
+    return indexData;
+  }
+
+  function openSearch() {
+    backdrop.classList.add('open');
+    backdrop.setAttribute('aria-hidden', 'false');
+    input.value = '';
+    input.focus();
+    ensureIndex();
+  }
+
+  function closeSearch() {
+    backdrop.classList.remove('open');
+    backdrop.setAttribute('aria-hidden', 'true');
+  }
+
+  openBtn && openBtn.addEventListener('click', openSearch);
+  backdrop && backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) closeSearch();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.key === 'k' && (e.metaKey || e.ctrlKey)) || (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA')) {
+      e.preventDefault();
+      openSearch();
+    } else if (e.key === 'Escape' && backdrop.classList.contains('open')) {
+      closeSearch();
+    }
+  });
+
+  input && input.addEventListener('input', async () => {
+    const q = input.value.trim().toLowerCase();
+    const data = await ensureIndex();
+    if (!q) {
+      results.innerHTML = '<div class="search-empty">输入关键词搜索博客与技术笔记</div>';
+      return;
+    }
+    const hits = data.filter(item =>
+      (item.title || '').toLowerCase().includes(q) ||
+      (item.summary || '').toLowerCase().includes(q) ||
+      (item.section || '').toLowerCase().includes(q)
+    ).slice(0, 14);
+    if (!hits.length) {
+      results.innerHTML = '<div class="search-empty">未找到匹配内容</div>';
+      return;
+    }
+    results.innerHTML = hits.map(h => `
+      <a class="search-result-item" href="${h.url}">
+        <span class="entry-title">${h.title}</span>
+        <span class="entry-tag">${h.badge}</span>
+      </a>
+    `).join('');
+  });
+})();
+</script>

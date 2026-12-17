@@ -1,0 +1,69 @@
+---
+title: "LaTeX"
+date: "2021-06-26"
+domain: "Tool"
+summary: "Use \\hfill"
+math: false
+---
+
+<h1 data-number="1" id="basics"><span class="header-section-number">1</span> Basics</h1>
+<h1 data-number="2" id="tips"><span class="header-section-number">2</span> Tips</h1>
+<h2 data-number="2.1" id="style"><span class="header-section-number">2.1</span> Style</h2>
+<h3 data-number="2.1.1" id="put-definition-on-a-new-line"><span class="header-section-number">2.1.1</span> Put definition on a new
+line</h3>
+<p>Use <code>\hfill</code></p>
+<pre><code>\documentclass{article}
+\begin{document}
+\begin{description}
+  \item[First] \hfill \\ The first item
+  \item[Second] \hfill \\ The second item
+  \item[Third] \hfill \\ The third etc \ldots
+\end{description}
+\end{document}</code></pre>
+<p><img src="https://i.stack.imgur.com/gO4kA.png"/></p>
+<h2 data-number="2.2" id="packages"><span class="header-section-number">2.2</span> Packages</h2>
+<h3 data-number="2.2.1" id="change-the-texlive-repository"><span class="header-section-number">2.2.1</span> Change the TexLive
+repository</h3>
+<pre><code>tlmgr option repository https://mirrors.tuna.tsinghua.edu.cn/CTAN/systems/texlive/tlnet</code></pre>
+<h3 data-number="2.2.2" id="find-needed-package-with-tlmgr"><span class="header-section-number">2.2.2</span> Find needed package with
+<code>tlmgr</code></h3>
+<pre><code>$ tlmgr search --global --file cfr-lm.sty
+tlmgr: package repository http://mirror.ox.ac.uk/sites/ctan.org/systems/texlive/tlnet
+cfr-lm:
+        texmf-dist/tex/latex/cfr-lm/cfr-lm.sty</code></pre>
+<h2 data-number="2.3" id="fonts"><span class="header-section-number">2.3</span> Fonts</h2>
+<h3 data-number="2.3.1" id="use-times-new-roman-font"><span class="header-section-number">2.3.1</span> Use Times New Roman font</h3>
+<blockquote>
+<p>Windows 中使用的 Times New Roman 是 Monotype
+在最初字形上稍加修改（字宽方面）得到的。macOS 系统中使用的 Times Roman
+是 Linotype 公司出品的，它与 Monotype 家的 Times New Roman
+除了个别字形稍有区别之外（相信你看不出来），几乎完全相同。开源系统中对应的字体，则是
+URW 的 Nimbus Roman No9 L 字体，它在 GPL 许可下发布。</p>
+</blockquote>
+<blockquote>
+<p>简单来说，你在 Windows 里接触最多的 Times 字体是 Monotype 出品的
+Times New Roman；在 macOS 里接触的是 Linotype 家的 Times
+Roman；开源环境你能见到最多的是 URW 的 Nimbus Roman No9 L
+字体。而它们几乎没有差别。</p>
+</blockquote>
+<p>Recommend way: use <code>fontspec</code>.</p>
+<pre><code>\documentclass{article}
+\usepackage{mathspec}
+\setmainfont{Times New Roman}
+\setmathsfont{Times New Roman}
+\begin{document}
+This is the typeface Times New Roman.
+
+Enjoy!
+\end{document}</code></pre>
+<p><a href="https://liam.page/2017/01/10/Times-New-Roman-and-LaTeX/">Reference</a></p>
+<h2 data-number="2.4" id="bibtex"><span class="header-section-number">2.4</span> Bibtex</h2>
+<h3 data-number="2.4.1" id="escape-the-ampersand-character"><span class="header-section-number">2.4.1</span> Escape the &amp; (ampersand)
+character</h3>
+<pre><code>publisher = {Harold \&amp; Maude},</code></pre>
+<h2 data-number="2.5" id="cjk"><span class="header-section-number">2.5</span> CJK</h2>
+<h3 data-number="2.5.1" id="replace-cjknumb-with-zhnumber"><span class="header-section-number">2.5.1</span> Replace <code>CJKnumb</code>
+with <code>zhnumber</code></h3>
+<p>Check this Github commit: <a href="https://github.com/linboqiao/templates/commit/03bedc813c04bc9452688284ff208392a89560e0">bump
+to v2.6, change CJKnumb with zhnumber and update relevant
+commands.</a>.</p>

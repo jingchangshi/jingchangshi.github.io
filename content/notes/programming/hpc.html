@@ -1,0 +1,109 @@
+---
+title: "High Performance Computing"
+date: "2021-04-23"
+domain: "Programming"
+summary: "In summary,"
+math: false
+---
+
+<h1 data-number="1" id="basics"><span class="header-section-number">1</span> Basics</h1>
+<h2 data-number="1.1" id="performance"><span class="header-section-number">1.1</span> Performance</h2>
+<h3 data-number="1.1.1" id="scalability"><span class="header-section-number">1.1.1</span> Scalability</h3>
+<p>In summary,</p>
+<ul>
+<li>Strong scaling concerns the speedup for a fixed problem size with
+respect to the number of processors, and is governed by Amdahl’s
+law.</li>
+<li>Weak scaling concerns the speedup for a scaled problem size with
+respect to the number of processors, and is governed by Gustafson’s
+law.</li>
+</ul>
+<p>Reference: <a href="https://www.kth.se/blogs/pdc/2018/11/scalability-strong-and-weak-scaling/">Scalability:
+strong and weak scaling</a></p>
+<h1 data-number="2" id="network"><span class="header-section-number">2</span> Network</h1>
+<p>In HPC, the network model is MPI-libfabrics-NIC.</p>
+<p><img src="https://ofiwg.github.io/libfabric/images/openfabric-interfaces-overview.png"/></p>
+<p>OpenFabrics Interfaces (OFI) is a framework focused on exporting
+fabric communication services to applications. Libfabric is a core
+component of OFI.</p>
+<p>OpenFabrics Enterprise Distribution (OFED).</p>
+<p>Mellanox OFED (MOFED) is Mellanox’s implementation of the OFED
+libraries and kernel modules.</p>
+<p>InfiniBand refers to two distinct things. The first is a physical
+link-layer protocol for InfiniBand networks. The second is a higher
+level programming API called the InfiniBand Verbs API. The InfiniBand
+Verbs API is an implementation of a remote direct memory access (RDMA)
+technology.</p>
+<p>Reference: <a href="https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/networking_guide/ch-configure_infiniband_and_rdma_networks">CHAPTER
+13. CONFIGURE INFINIBAND AND RDMA NETWORKS</a> Libfabric supports a
+variety of high-performance fabrics and networking hardware. It will run
+over standard TCP and UDP networks, high performance fabrics such as
+Omni-Path Architecture, InfiniBand, Cray GNI, Blue Gene Architecture,
+iWarp RDMA Ethernet, RDMA over Converged Ethernet (RoCE).</p>
+<p>IB is high-performance because of no kernel involvement (hence,
+user-level) for operations that involve transmission/reception of data,
+unlike TCP/IP. The kernel is involved only in the creation of resources
+used for issuing data transmission/reception. Additionally, unlike
+TCP/IP, the InfiniBand interface permits RDMA operations (remote reads,
+writes, atomics, etc.).</p>
+<p><code>libibverbs</code> is the software component (Verbs API) of the
+IB interface. As <code>sockets</code> is to TCP/IP,
+<code>libibverbs</code> is to IB.</p>
+<p>The hardware component of IB is where different vendors come into
+play. The IB interface is abstract; hence, multiple vendors can have
+different implementations of the IB specification.</p>
+<p>Mellanox Technologies has been an active, prominent InfiniBand
+hardware vendor. In addition to meeting the IB hardware specifications
+in the NIC design, the vendors have to support the
+<code>libibverbs</code> API by providing a user-space driver and a
+kernel-space driver that actually do the work (of setting up resources
+on the NIC) when a <code>libibverbs</code> function such as
+<code>ibv_open_device</code> is called. These vendor-specific libraries
+and kernel modules are a standard part of the OFED. The vendor-specific
+user-space libraries are called providers in rdma-core. Mellanox OFED
+(MOFED) is Mellanox’s implementation of the OFED libraries and kernel
+modules. MOFED contains certain optimizations that are targeted towards
+Mellanox hardware (the mlx4 and mlx5 providers) but haven’t been
+incorporated into OFED yet.</p>
+<p>Alongside InfiniBand, several other user-level networking interfaces
+exist. Typically they are proprietary and vendor-specific. Cray has the
+uGNI interface, Intel Omni-Path has PSM2, Cisco usNIC, etc. The
+underlying concepts (message queues, completion queues, registered
+memory, etc.) between the different interfaces are similar with certain
+differences in capabilities and semantics. The Open Fabrics Interface
+(OFI) intends to unify all of the available interfaces by providing an
+abstract API: <code>libfabric</code>. Each vendor will then support the
+OFI through its <code>libfabric-provider</code> that will call
+corresponding functions in its own interface. <code>libfabric</code> is
+fairly recent API and intends to serve a level of abstraction higher
+than that of <code>libibverbs</code>.</p>
+<p>Reference: <a href="https://www.rohitzambre.com/blog/tag/What+is+libfabric">For the
+RDMA novice: libfabric, libibverbs, InfiniBand, OFED, MOFED?</a></p>
+<p><a href="https://www.stackhpc.com/intel-mpi-fabric.html">Fabric
+control in Intel MPI</a> reports that Intel MPI 2019 has issues with AMD
+processors. This is confirmed by Intel.</p>
+<p><code>/etc/security/limits.conf</code> and
+<code>/etc/security/limits.d/20-nproc.conf</code> sets the limit of
+processes.</p>
+<p><a href="https://docs.microsoft.com/en-us/azure/virtual-machines/workloads/hpc/setup-mpi">Set
+up Message Passing Interface for HPC</a> gives some commands for running
+MPI.</p>
+<p>Unified Communication X (UCX) is a framework of communication APIs
+for HPC. It is optimized for MPI communication over InfiniBand and works
+with many MPI implementations such as OpenMPI and MPICH.</p>
+<p>For now, I still cannot understand what UCX is. Check <a href="http://openucx.github.io/ucx/faq.html">UCX FAQ</a></p>
+<p>Some relevant issues on the Intel forum:</p>
+<ul>
+<li><p><a href="https://community.intel.com/t5/Intel-oneAPI-HPC-Toolkit/MPI-IRECV-sporadically-hangs-for-Intel-2019-2020-but-not-Intel/m-p/1226324">MPI_IRECV
+sporadically hangs for Intel 2019/2020 but not Intel 2018</a></p></li>
+<li><p><a href="https://community.intel.com/t5/Intel-oneAPI-HPC-Toolkit/Intel-MPI-update-7-on-Mellanox-IB-causes-mpi-processes-to-hang/m-p/1154097">Intel
+MPI update 7 on Mellanox IB causes mpi processes to hang</a></p></li>
+<li><p><a href="https://community.intel.com/t5/Intel-oneAPI-HPC-Toolkit/Intel-MPI-RC-transport-hangs/m-p/1258463">Intel
+MPI RC transport hangs</a></p></li>
+<li><p><a href="https://community.intel.com/t5/Intel-oneAPI-HPC-Toolkit/MPI-myrank-debugging/m-p/1151534">MPI
+myrank debugging</a> Other Intel articles</p></li>
+<li><p><a href="https://software.intel.com/content/www/us/en/develop/articles/improve-performance-and-stability-with-intel-mpi-library-on-infiniband.html">Improve
+Performance and Stability with Intel® MPI Library on
+InfiniBand</a></p></li>
+</ul>
+<p>Check <a href="https://www.open-mpi.org/faq/">OpenMPI FAQ</a></p>

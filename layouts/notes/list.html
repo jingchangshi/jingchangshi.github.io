@@ -1,0 +1,83 @@
+{{ define "main" }}
+{{- $notes := where .Site.RegularPages "Section" "notes" -}}
+<div class="container">
+  <header class="page-header">
+    <h1 class="page-title">{{ .Title }}</h1>
+    <p class="page-desc">{{ .Description }}（共 {{ len $notes }} 篇）</p>
+  </header>
+
+  <div class="filter-bar">
+    <div class="filter-tabs" id="notes-filter-tabs">
+      <button class="filter-tab active" data-domain="all">All ({{ len $notes }})</button>
+      <button class="filter-tab" data-domain="CFD">CFD ({{ len (where $notes "Params.domain" "CFD") }})</button>
+      <button class="filter-tab" data-domain="Math">Math ({{ len (where $notes "Params.domain" "Math") }})</button>
+      <button class="filter-tab" data-domain="Programming">Programming ({{ len (where $notes "Params.domain" "Programming") }})</button>
+      <button class="filter-tab" data-domain="Tool">Tool ({{ len (where $notes "Params.domain" "Tool") }})</button>
+    </div>
+    <input type="search" class="filter-input" id="notes-search" placeholder="筛选笔记标题或关键词...">
+  </div>
+
+  {{- $domains := slice "CFD" "Math" "Programming" "Tool" -}}
+  <div id="notes-list-root">
+    {{- range $domains -}}
+    {{- $dom := . -}}
+    {{- $domNotes := where $notes "Params.domain" $dom -}}
+    <section class="year-group" id="{{ lower $dom }}" data-domain-group="{{ $dom }}">
+      <h2 class="year-heading">{{ $dom }} · {{ len $domNotes }} notes</h2>
+      <ul class="entry-list">
+        {{- range $domNotes.ByTitle -}}
+        <li data-domain="{{ $dom }}" data-title="{{ lower .Title }} {{ lower (.Params.summary | default "") }}">
+          <a class="entry-row" href="{{ .RelPermalink }}">
+            <span class="entry-date">{{ .Date.Format "2006-01" }}</span>
+            <span class="entry-title">{{ .Title }}</span>
+            <span class="entry-tag">{{ $dom }}</span>
+          </a>
+        </li>
+        {{- end -}}
+      </ul>
+    </section>
+    {{- end -}}
+  </div>
+</div>
+
+<script>
+(function() {
+  const tabs = document.querySelectorAll('#notes-filter-tabs .filter-tab');
+  const search = document.getElementById('notes-search');
+  const items = document.querySelectorAll('#notes-list-root li[data-domain]');
+  const groups = document.querySelectorAll('#notes-list-root .year-group');
+  let activeDomain = 'all';
+
+  function applyFilter() {
+    const q = (search.value || '').trim().toLowerCase();
+    items.forEach(li => {
+      const okDom = activeDomain === 'all' || li.dataset.domain === activeDomain;
+      const okQ = !q || li.dataset.title.includes(q);
+      li.style.display = (okDom && okQ) ? '' : 'none';
+    });
+    groups.forEach(g => {
+      const anyVisible = Array.from(g.querySelectorAll('li[data-domain]')).some(li => li.style.display !== 'none');
+      g.style.display = anyVisible ? '' : 'none';
+    });
+  }
+
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      activeDomain = btn.dataset.domain;
+      applyFilter();
+    });
+  });
+  search.addEventListener('input', applyFilter);
+
+  // Respect URL hash (#cfd, #math, #programming, #tool)
+  const hash = window.location.hash.replace('#', '').toLowerCase();
+  const map = { cfd: 'CFD', math: 'Math', programming: 'Programming', tool: 'Tool' };
+  if (map[hash]) {
+    const target = Array.from(tabs).find(t => t.dataset.domain === map[hash]);
+    if (target) target.click();
+  }
+})();
+</script>
+{{ end }}

@@ -1,0 +1,141 @@
+{{ define "main" }}
+<div class="container">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="hero-dot"></span>
+          <span>HPC · CFD · Scientific Computing</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="hero-name-cn">{{ .Site.Params.author }}</span>
+          <span class="hero-name-en">{{ .Site.Params.authorEn }}</span>
+        </h1>
+        <p class="hero-bio">
+          高性能计算算法工程师、工学博士（西北工业大学）。长期关注<strong>非结构网格高阶 CFD</strong>、<strong>大规模并行与体系结构性能调优</strong>、以及<strong>科学计算软件工程</strong>。这里是我的个人自留地，存放技术博客、结构化知识笔记与自研小工具。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="{{ .Site.Params.cvPdf }}" target="_blank" rel="noopener">CV (PDF) ↗</a>
+          <a class="btn" href="/about/">About &amp; Publications</a>
+          <a class="btn" href="{{ .Site.Params.github }}" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="{{ .Site.Params.zhihu }}" target="_blank" rel="noopener">知乎</a>
+          <a class="btn" href="mailto:{{ .Site.Params.email }}">Email</a>
+        </div>
+      </div>
+      <figure class="portrait-frame">
+        <img src="/images/portrait-mesh-min.jpg" alt="石京昶 非结构三角网格肖像" loading="eager">
+        <figcaption class="portrait-caption">
+          <span>unstructured_mesh.jpg</span>
+          <span>Delaunay 2D</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Recent Blog Posts -->
+  <section class="home-section">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Writing<span class="section-sub">博客文章</span></h2>
+      </div>
+      <a class="section-more" href="/posts/">All {{ len (where .Site.RegularPages "Section" "posts") }} posts →</a>
+    </div>
+    <ul class="entry-list">
+      {{- range first 8 (where .Site.RegularPages "Section" "posts").ByDate.Reverse -}}
+      <li>
+        <a class="entry-row" href="{{ .RelPermalink }}">
+          <span class="entry-date">{{ .Date.Format "2006-01-02" }}</span>
+          <span class="entry-title">{{ .Title }}</span>
+          {{- with .Params.category }}<span class="entry-tag">{{ . }}</span>{{ end }}
+        </a>
+      </li>
+      {{- end -}}
+    </ul>
+  </section>
+
+  <!-- Technical Notes Hub -->
+  {{- $notes := where .Site.RegularPages "Section" "notes" -}}
+  {{- $cfd := where $notes "Params.domain" "CFD" -}}
+  {{- $math := where $notes "Params.domain" "Math" -}}
+  {{- $prog := where $notes "Params.domain" "Programming" -}}
+  {{- $tool := where $notes "Params.domain" "Tool" -}}
+  <section class="home-section">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Knowledge Base<span class="section-sub">技术笔记 ({{ len $notes }})</span></h2>
+      </div>
+      <a class="section-more" href="/notes/">Explore all notes →</a>
+    </div>
+    <div class="domain-grid">
+      <a class="domain-card" href="/notes/#cfd">
+        <div class="domain-card-top">
+          <span class="domain-name">CFD</span>
+          <span class="domain-count">{{ len $cfd }}</span>
+        </div>
+        <p class="domain-desc">可压缩流动、边界层理论、激波关系、湍流模型与数值格式。</p>
+      </a>
+      <a class="domain-card" href="/notes/#math">
+        <div class="domain-card-top">
+          <span class="domain-name">Math</span>
+          <span class="domain-count">{{ len $math }}</span>
+        </div>
+        <p class="domain-desc">偏微分方程、常微分方程、摄动理论、切比雪夫展开与张量分析。</p>
+      </a>
+      <a class="domain-card" href="/notes/#programming">
+        <div class="domain-card-top">
+          <span class="domain-name">Programming</span>
+          <span class="domain-count">{{ len $prog }}</span>
+        </div>
+        <p class="domain-desc">HPC、MPI、HDF5、Fortran、CMake、编译器调优与 Python 科学计算。</p>
+      </a>
+      <a class="domain-card" href="/notes/#tool">
+        <div class="domain-card-top">
+          <span class="domain-name">Tool</span>
+          <span class="domain-count">{{ len $tool }}</span>
+        </div>
+        <p class="domain-desc">Linux、Vim、Tmux、Git、Docker、LaTeX、Pandoc 与 ParaView。</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Tools & Open Source -->
+  <section class="home-section">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">Tools &amp; Projects<span class="section-sub">工具与开源</span></h2>
+      </div>
+      <a class="section-more" href="/tools/">All tools →</a>
+    </div>
+    <div class="tools-grid">
+      <a class="tool-card" href="/tools/massifjs/index.html" target="_blank" rel="noopener">
+        <div class="tool-card-head">
+          <span class="tool-title">massif.js</span>
+          <span class="tool-badge">Online App ↗</span>
+        </div>
+        <p class="tool-desc">浏览器端 Valgrind Massif 内存分析可视化工具，本地解析无需上传服务器。</p>
+      </a>
+      <a class="tool-card" href="https://github.com/jingchangshi/SimpleNotesManager" target="_blank" rel="noopener">
+        <div class="tool-card-head">
+          <span class="tool-title">SimpleNotesManager</span>
+          <span class="tool-badge">GitHub ↗</span>
+        </div>
+        <p class="tool-desc">轻量级个人研究笔记与日志管理工具，支持快速索引与静态站点导出。</p>
+      </a>
+      <a class="tool-card" href="https://github.com/jingchangshi/SimpleClusterManager" target="_blank" rel="noopener">
+        <div class="tool-card-head">
+          <span class="tool-title">SimpleClusterManager</span>
+          <span class="tool-badge">GitHub ↗</span>
+        </div>
+        <p class="tool-desc">面向实验室小型计算集群的作业状态监控与节点管理辅助工具。</p>
+      </a>
+      <a class="tool-card" href="https://github.com/jingchangshi/Fluent_CGNS_Export" target="_blank" rel="noopener">
+        <div class="tool-card-head">
+          <span class="tool-title">Fluent_CGNS_Export</span>
+          <span class="tool-badge">GitHub ↗</span>
+        </div>
+        <p class="tool-desc">在 Fluent 仿真计算过程中自动压缩并精简 CGNS 结果文件体积。</p>
+      </a>
+    </div>
+  </section>
+</div>
+{{ end }}

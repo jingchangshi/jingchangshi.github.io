@@ -1,0 +1,21 @@
+---
+title: "Gnuplot"
+date: "2020-09-05"
+domain: "CFD"
+summary: "Normally we connect to a server by ssh . If the terminal does not support a good backend, set to a dump terminal."
+math: false
+---
+
+<h1 data-number="1" id="basics"><span class="header-section-number">1</span> Basics</h1>
+<h1 data-number="2" id="utility"><span class="header-section-number">2</span> Utility</h1>
+<h2 data-number="2.1" id="real-time-monitoring"><span class="header-section-number">2.1</span> Real Time Monitoring</h2>
+<pre><code>plot 'residual.dat' skip 15 using 1:2 with lines
+pause 15
+reread</code></pre>
+<p>Normally we connect to a server by <code>ssh</code>. If the terminal
+does not support a good backend, set to a dump terminal.</p>
+<pre><code>set term dumb</code></pre>
+<h1 data-number="3" id="compile-gnuplot"><span class="header-section-number">3</span> Compile Gnuplot</h1>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a aria-hidden="true" href="#cb3-1" tabindex="-1"></a><span class="ex">./configure</span> <span class="at">--prefix</span><span class="op">=</span>/home/jcshi/Softwares/gnuplot-5.2.7 <span class="at">--with-cwdrc</span> <span class="at">--without-row-help</span> <span class="at">--with-texdir</span><span class="op">=</span>/home/jcshi/Softwares/gnuplot-5.2.7/tex/latex/gnuplot</span>
+<span id="cb3-2"><a aria-hidden="true" href="#cb3-2" tabindex="-1"></a><span class="fu">make</span> <span class="at">-j</span> 4</span>
+<span id="cb3-3"><a aria-hidden="true" href="#cb3-3" tabindex="-1"></a><span class="fu">make</span> install</span></code></pre></div>

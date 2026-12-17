@@ -1,0 +1,101 @@
+{{ define "main" }}
+<div class="container">
+  <div class="article-shell">
+    <article>
+      <header class="article-header">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          {{- if eq .Section "posts" -}}
+          <a href="/posts/">Blog</a>
+          {{- else if eq .Section "notes" -}}
+          <a href="/notes/">Notes</a>
+          {{- with .Params.domain }}
+          <span>/</span>
+          <a href="/notes/#{{ lower . }}">{{ . }}</a>
+          {{- end -}}
+          {{- end -}}
+        </nav>
+        <h1 class="article-title">{{ .Title }}</h1>
+        <div class="article-meta">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+          {{- with .Params.category }}<span>·</span><span class="entry-tag">{{ . }}</span>{{ end }}
+          {{- with .Params.domain }}<span>·</span><span class="entry-tag">{{ . }}</span>{{ end }}
+          {{- if .ReadingTime }}<span>· {{ .ReadingTime }} min read</span>{{ end }}
+        </div>
+      </header>
+
+      <div class="prose" id="article-prose">
+        {{ .Content }}
+      </div>
+
+      {{- if eq .Section "posts" -}}
+      <nav class="article-nav" aria-label="Post navigation">
+        <div>
+          {{- with .PrevInSection }}
+          <a href="{{ .RelPermalink }}">
+            <span class="article-nav-label">← Previous</span>
+            <span class="article-nav-title">{{ .Title }}</span>
+          </a>
+          {{- end }}
+        </div>
+        <div>
+          {{- with .NextInSection }}
+          <a href="{{ .RelPermalink }}" style="text-align:right">
+            <span class="article-nav-label">Next →</span>
+            <span class="article-nav-title">{{ .Title }}</span>
+          </a>
+          {{- end }}
+        </div>
+      </nav>
+      {{- end -}}
+    </article>
+
+    <aside class="toc-aside" id="toc-aside" style="display:none;">
+      <p class="toc-label">On this page</p>
+      <ul class="toc-list" id="toc-list"></ul>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function() {
+  const prose = document.getElementById('article-prose');
+  const tocAside = document.getElementById('toc-aside');
+  const tocList = document.getElementById('toc-list');
+  if (!prose) return;
+
+  // Build sticky TOC from headings
+  const headings = prose.querySelectorAll('h1, h2, h3');
+  if (headings.length >= 2 && tocAside && tocList) {
+    tocAside.style.display = '';
+    headings.forEach((h, i) => {
+      if (!h.id) h.id = 'sec-' + i;
+      const li = document.createElement('li');
+      if (h.tagName === 'H3') li.className = 'toc-h3';
+      const a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = h.textContent.trim();
+      li.appendChild(a);
+      tocList.appendChild(li);
+    });
+  }
+
+  // Add copy buttons to <pre> blocks
+  prose.querySelectorAll('pre').forEach(pre => {
+    const btn = document.createElement('button');
+    btn.className = 'copy-code-btn';
+    btn.type = 'button';
+    btn.textContent = 'Copy';
+    btn.addEventListener('click', () => {
+      const code = pre.querySelector('code') ? pre.querySelector('code').innerText : pre.innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        btn.textContent = 'Copied';
+        setTimeout(() => btn.textContent = 'Copy', 1500);
+      });
+    });
+    pre.appendChild(btn);
+  });
+})();
+</script>
+{{ end }}

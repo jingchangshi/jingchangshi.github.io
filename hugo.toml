@@ -1,0 +1,50 @@
+baseURL = "https://shijingchang.cn/"
+languageCode = "zh-cn"
+defaultContentLanguage = "zh"
+title = "石京昶 · Jingchang Shi"
+enableRobotsTXT = true
+hasCJKLanguage = true
+summaryLength = 120
+
+[params]
+  author = "石京昶"
+  authorEn = "Jingchang Shi"
+  subtitle = "石京昶的自留地"
+  tagline = "HPC 算法工程 · 高阶 CFD · 科学计算与系统"
+  taglineEn = "High-Performance Computing · High-Order CFD · Scientific Computing & Systems"
+  description = "石京昶（Jingchang Shi）的个人网站——记录高性能计算、计算流体力学（CFD）、系统性能调优与读书笔记。"
+  email = "jingchangshi@gmail.com"
+  github = "https://github.com/jingchangshi"
+  zhihu = "https://www.zhihu.com/people/shijingchang"
+  cvPdf = "/resume/ShiJingchangCVCN.pdf"
+  icp = "陕ICP备2021008028号-1"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    style = "github"
+    noClasses = false
+    lineNos = false
+
+[menu]
+  [[menu.main]]
+    name = "Blog"
+    url = "/posts/"
+    weight = 10
+  [[menu.main]]
+    name = "Notes"
+    url = "/notes/"
+    weight = 20
+  [[menu.main]]
+    name = "Tools"
+    url = "/tools/"
+    weight = 30
+  [[menu.main]]
+    name = "About"
+    url = "/about/"
+    weight = 40

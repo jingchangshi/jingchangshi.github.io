@@ -1,0 +1,20 @@
+---
+title: "个人笔记/日志管理软件"
+date: "2022-10-16T22:56:00+08:00"
+summary: "概述 用C#写了个个人笔记/日志管理软件，基本思路是个人笔记、工作日志用Markdown格式写， 然后用pandoc生成html，渲染格式用自己"
+category: "Tools"
+tags: ["Tools", "Productivity"]
+math: false
+aliases: ["/blog/posts/notes_manager/"]
+---
+<h1 id="概述">概述</h1><p>用C#写了个个人笔记/日志管理软件，基本思路是个人笔记、工作日志用Markdown格式写，
+然后用<a href="https://pandoc.org/">pandoc</a>生成html，渲染格式用自己定义的css。
+使用<a href="https://pagefind.app/">pagefind</a>生成索引，便于检索。
+引用的图片、视频等等直接放在Markdown同级目录下。
+用<code>src</code>目录组织Markdown文件，用<code>html</code>组织html的文件。
+这个软件已经把所有需要的文件打包好了，不需要联网。</p><h1 id="下载">下载</h1><p>见<a href="https://github.com/jingchangshi/NoteProject">jingchangshi/NoteProject</a>。
+下载压缩包<a href="https://github.com/jingchangshi/NoteProject/releases/download/v1.0/NoteProject.zip">NoteProject.zip</a>。</p><p>笔记/日志管理软件的C#源代码见<a href="https://github.com/jingchangshi/SimpleNotesManager">jingchangshi/SimpleNotesManager</a>。</p><h1 id="使用">使用</h1><p>见<a href="https://github.com/jingchangshi/NoteProject">jingchangshi/NoteProject</a>的README。
+基本思路就是下载后使用Powershell执行解压脚本解压压缩的几个可执行文件，
+然后执行创建快捷方式的脚本文件，为笔记管理软件在桌面上创建快捷方式，包含了固定的参数。
+这个所谓的固定参数就是管理笔记/日志用的JSON格式的输入文件。
+上述脚本会让你选取这个JSON格式的输入文件，<code>NotesExample</code>目录下有样例，基本不用改，直接用。</p>

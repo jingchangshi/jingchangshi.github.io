@@ -1,0 +1,61 @@
+---
+title: "Tecplot"
+date: "2020-09-14"
+domain: "CFD"
+summary: "Create a text box on your plot and include the text “&(SOLUTIONTIME.2f)” (the quotes are not necessary, but the ampersand and the parenthese..."
+math: true
+---
+
+<h1 data-number="1" id="macro"><span class="header-section-number">1</span> Macro</h1>
+<h2 data-number="1.1" id="variable"><span class="header-section-number">1.1</span> Variable</h2>
+<h3 data-number="1.1.1" id="using-format-in-variable"><span class="header-section-number">1.1.1</span> Using format in variable</h3>
+<pre><code>$!VarSet |p_no| = 1
+$!VarSet |case_name| = "G|grid_no%d|R|run_no%d|P|p_no%d|"</code></pre>
+<h1 data-number="2" id="tips"><span class="header-section-number">2</span> Tips</h1>
+<h2 data-number="2.1" id="annotation"><span class="header-section-number">2.1</span> Annotation</h2>
+<h3 data-number="2.1.1" id="showing-time-while-creating-animation"><span class="header-section-number">2.1.1</span> Showing time while creating
+animation</h3>
+<p>Create a text box on your plot and include the text
+“&amp;(SOLUTIONTIME.2f)” (the quotes are not necessary, but the
+ampersand and the parentheses are necessary) which will be replaced by
+the current solution time in each of the images that make up the AVI
+file.</p>
+<h3 data-number="2.1.2" id="add-greek-symbols"><span class="header-section-number">2.1.2</span> Add Greek symbols</h3>
+<ul>
+<li>Bold: <code>&lt;b&gt;...&lt;/b&gt;</code></li>
+<li>Italic: <code>&lt;i&gt;...&lt;/i&gt;</code></li>
+<li>Subscript: <code>&lt;sub&gt;...&lt;/sub&gt;</code></li>
+<li>Superscript: <code>&lt;sup&gt;...&lt;/sup&gt;</code></li>
+<li>Greek: <code>&lt;greek&gt;...&lt;/greek&gt;</code></li>
+<li>Math: <code>&lt;math&gt;...&lt;/math&gt;</code></li>
+<li>Special: <code>&lt;userdef&gt;...&lt;/userdef&gt;</code></li>
+</ul>
+<h2 data-number="2.2" id="special-operations"><span class="header-section-number">2.2</span> Special operations</h2>
+<h3 data-number="2.2.1" id="data-cut-away-in-3d"><span class="header-section-number">2.2.1</span> Data cut-away in 3D</h3>
+<p>Tecplot uses <code>Value Blanking</code> to do this. Note,
+<code>Value Blanking</code> applies only on a specific zone. It seems
+like it has no effects on derived objects, for example, ISO-surface.</p>
+<h4 data-number="2.2.1.1" id="export-zone"><span class="header-section-number">2.2.1.1</span> Export zone</h4>
+<p>Import data files and open <code>Iso-Surfaces</code> with value
+<code>0.55</code>,</p>
+<p><img src="/doc/Notes/CFD/tecplot_export_zone_01.png"/></p>
+<p>Remove the outermost iso-surfaces by <code>Data</code> –&gt;
+<code>Extract</code> –&gt; <code>Iso-Surfaces</code>,</p>
+<p><img src="/doc/Notes/CFD/tecplot_export_zone_02.png"/></p>
+<p>A new zone will be created,</p>
+<p><img src="/doc/Notes/CFD/tecplot_export_zone_03.png"/></p>
+<p>Filter the zones you want to show,</p>
+<p><img src="/doc/Notes/CFD/tecplot_export_zone_04.png"/></p>
+<h4 data-number="2.2.1.2" id="do-blank"><span class="header-section-number">2.2.1.2</span> Do <code>Blank</code></h4>
+<p><code>Plot</code> –&gt; <code>Blanking</code> –&gt;
+<code>Value Blanking</code>,</p>
+<p><img src="/doc/Notes/CFD/tecplot_export_zone_05.png"/></p>
+<p>Apply multiple criterion,</p>
+<p><img src="/doc/Notes/CFD/tecplot_export_zone_06.png"/></p>
+<p>where <code>X&gt;0.2</code> is not shown.</p>
+<h4 data-number="2.2.1.3" id="a-complex-region-to-show"><span class="header-section-number">2.2.1.3</span> A complex region to
+show</h4>
+<p>If you want to do <span class="math inline">\(y^2+z^2&lt;0.05^2\)</span>, accomplish that by
+<code>Data</code> –&gt; <code>Alter</code> –&gt;
+<code>Specify Equations</code>:</p>
+<pre><code>{Blank}=IF({Y}**2+{Z}**2&lt;0.05**2, 1, 0)</code></pre>

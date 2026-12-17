@@ -1,0 +1,31 @@
+---
+title: "ParaView"
+date: "2021-06-26"
+domain: "Tool"
+summary: "In the interactive mode, SaveAnimation works. However, in the batch mode, SaveAnimation saves only 10 frames because the default mode is the..."
+math: false
+---
+
+<h1 data-number="1" id="basics"><span class="header-section-number">1</span> Basics</h1>
+<h1 data-number="2" id="advanced"><span class="header-section-number">2</span> Advanced</h1>
+<h2 data-number="2.1" id="pvpython"><span class="header-section-number">2.1</span> pvpython</h2>
+<h3 data-number="2.1.1" id="saveanimation-does-not-save-all-the-frames-in-the-batch-mode"><span class="header-section-number">2.1.1</span> <code>SaveAnimation</code>
+does not save all the frames in the batch mode</h3>
+<p>In the interactive mode, <code>SaveAnimation</code> works. However,
+in the batch mode, <code>SaveAnimation</code> saves only 10 frames
+because the default mode is the Sequence mode. This mode defaults to 10
+frames, and interpolates time at 10 evenly spaced increments between the
+start and end time of your sequence. The correct fix is to set</p>
+<pre><code>animScene = GetAnimationScene()
+animScene.PlayMode’=‘Snap To TimeSteps’</code></pre>
+<p>before calling <code>SaveAnimation()</code>.</p>
+<h3 data-number="2.1.2" id="screenshot-disables-the-font-scaling"><span class="header-section-number">2.1.2</span> Screenshot disables the font
+scaling</h3>
+<p>Specify the <code>FontScaling</code> parameter.</p>
+<pre><code>SaveScreenshot(fig_fpath, renderView1, ImageResolution=[1504, 754], FontScaling='Do not scale fonts')</code></pre>
+<h3 data-number="2.1.3" id="module-not-found"><span class="header-section-number">2.1.3</span> Module not found</h3>
+<p>Modules installed by <code>pip</code> not found by
+<code>pvpython</code>.</p>
+<pre><code>import sys
+sys.path.append('/home/jcshi/Softwares/Python/lib/python3.8/site-packages')
+from tqdm import tqdm</code></pre>

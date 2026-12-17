@@ -1,0 +1,6 @@
+{{- $items := slice -}}
+{{- range where .Site.RegularPages "Section" "in" (slice "posts" "notes") -}}
+  {{- $badge := cond (eq .Section "posts") (or .Params.category "Blog") (or .Params.domain "Notes") -}}
+  {{- $items = $items | append (dict "title" .Title "url" .RelPermalink "summary" (.Params.summary | default "") "section" .Section "badge" $badge) -}}
+{{- end -}}
+{{- $items | jsonify -}}

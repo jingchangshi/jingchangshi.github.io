@@ -1,0 +1,75 @@
+---
+title: "CMake"
+date: "2021-06-26"
+domain: "Programming"
+summary: "Use the syntax $ENV{VAR} to read environment variable VAR ."
+math: false
+---
+
+<h1 data-number="1" id="basics"><span class="header-section-number">1</span> Basics</h1>
+<h2 data-number="1.1" id="variables"><span class="header-section-number">1.1</span> Variables</h2>
+<h3 data-number="1.1.1" id="use-environment-variable"><span class="header-section-number">1.1.1</span> Use environment variable</h3>
+<p>Use the syntax <code>$ENV{VAR}</code> to read environment variable
+<code>VAR</code>.</p>
+<h1 data-number="2" id="advanced"><span class="header-section-number">2</span> Advanced</h1>
+<h2 data-number="2.1" id="tips"><span class="header-section-number">2.1</span> Tips</h2>
+<h3 data-number="2.1.1" id="show-the-commands-of-make"><span class="header-section-number">2.1.1</span> Show the commands of
+<code>make</code></h3>
+<ol type="1">
+<li>Let <code>make</code> do this.</li>
+</ol>
+<pre><code>cmake .
+make VERBOSE=1</code></pre>
+<ol start="2" type="1">
+<li>Let <code>CMake</code> do this.</li>
+</ol>
+<pre><code>cmake -DCMAKE_RULE_MESSAGES:BOOL=OFF -DCMAKE_VERBOSE_MAKEFILE:BOOL=ON .
+make --no-print-directory</code></pre>
+<h3 data-number="2.1.2" id="check-compiler-version"><span class="header-section-number">2.1.2</span> Check compiler version</h3>
+<pre><code>if(CMAKE_CXX_COMPILER_VERSION VERSION_GREATER 9.99.0)
+  set(FC_EXTRA_FLAGS "-frealloc-lhs -fallow-argument-mismatch -DGNU")
+else()
+  set(FC_EXTRA_FLAGS "-frealloc-lhs -DGNU")
+endif()</code></pre>
+<h3 data-number="2.1.3" id="list-should-include-double-quotes"><span class="header-section-number">2.1.3</span> <code>list</code> should
+include double quotes</h3>
+<p>Using CMake version 3.15.4, LAPACK version 3.9.0 has a command in its
+<code>CMakeLists.txt</code> which results in error in the
+compilation.</p>
+<pre><code>list(APPEND CMAKE_Fortran_FLAGS -fp-model strict)</code></pre>
+<p>CMake will add <code>;</code> to separate
+<code>-fp-model strict</code> to be <code>-fp-model;strict</code>.</p>
+<p>The fix is to use double quotes to encapsulate them:
+<code>"-fp-model strict"</code>.</p>
+<p>For additional reference, check <a href="https://samthursfield.wordpress.com/2015/10/20/some-cmake-tips/">Semicolon
+safety instead of whitespace safety</a>.</p>
+<h3 data-number="2.1.4" id="add-git-commit-id-to-the-compiled-program"><span class="header-section-number">2.1.4</span> Add Git commit ID to the
+compiled program</h3>
+<p>Use the following snippet to obtain the Git commit ID and set it as a
+CMake variable. This snippet is run each time <code>make</code> is run.
+This snippet should be added to the top <code>CMakeLists.txt</code> of
+the CMake hierarchy.</p>
+<pre><code>execute_process(COMMAND
+  git describe --always --abbrev=32
+  WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+  OUTPUT_VARIABLE GIT_SHA1
+  ERROR_QUIET OUTPUT_STRIP_TRAILING_WHITESPACE)
+add_definitions("-DGIT_SHA1=\'${GIT_SHA1}\'")
+execute_process(COMMAND
+  git log -1 --format=%ad --date=local
+  WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
+  OUTPUT_VARIABLE GIT_DATE
+  ERROR_QUIET OUTPUT_STRIP_TRAILING_WHITESPACE)
+add_definitions("-DGIT_DATE=\'${GIT_DATE}\'")</code></pre>
+<p>With the above snippet, the Fortran codes have the variable
+<code>GIT_SHA1, GIT_DATE</code> defined. Use the following procedure to
+print the Git information.</p>
+<pre><code>  subroutine PrintVersionInfo()
+    continue
+    if (mypnum == glb_root) then
+      write (iout, 1) GIT_SHA1
+      write (iout, 2) GIT_DATE
+    end if
+1   format("NFS version: ", A)
+2   format("NFS built time: ", A)
+  end subroutine PrintVersionInf</code></pre>

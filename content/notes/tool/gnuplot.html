@@ -1,0 +1,44 @@
+---
+title: "Gnuplot"
+date: "2021-08-22"
+domain: "Tool"
+summary: "Remember to put the setting before the plot command."
+math: false
+---
+
+<h1 data-number="1" id="basics"><span class="header-section-number">1</span> Basics</h1>
+<h2 data-number="1.1" id="data"><span class="header-section-number">1.1</span> Data</h2>
+<h3 data-number="1.1.1" id="custom-column-limiter"><span class="header-section-number">1.1.1</span> Custom column limiter</h3>
+<pre><code>set datafile separator ','</code></pre>
+<h2 data-number="1.2" id="figure"><span class="header-section-number">1.2</span> Figure</h2>
+<h3 data-number="1.2.1" id="save-to-file"><span class="header-section-number">1.2.1</span> Save to file</h3>
+<pre><code>set terminal png size 2048, 1024 font "Cascadia Mono" lw 3
+set output 'reysts.png'</code></pre>
+<h2 data-number="1.3" id="axis"><span class="header-section-number">1.3</span> Axis</h2>
+<h3 data-number="1.3.1" id="axis-range"><span class="header-section-number">1.3.1</span> Axis range</h3>
+<p>Remember to put the setting before the <code>plot</code> command.</p>
+<pre><code>set xrange [0:6.4E-3]</code></pre>
+<h2 data-number="1.4" id="plot"><span class="header-section-number">1.4</span> Plot</h2>
+<h3 data-number="1.4.1" id="plot-matrix"><span class="header-section-number">1.4.1</span> Plot matrix</h3>
+<pre><code>plot 'mat.dat' matrix with image</code></pre>
+<h3 data-number="1.4.2" id="line-style"><span class="header-section-number">1.4.2</span> Line style</h3>
+<p>Set <code>dt ${number}</code>.</p>
+<pre><code>plot 'file.dat' skip 10 using 1:4 w l dt 4 t 'title_name'</code></pre>
+<h1 data-number="2" id="advanced"><span class="header-section-number">2</span> Advanced</h1>
+<h2 data-number="2.1" id="configuration"><span class="header-section-number">2.1</span> Configuration</h2>
+<h3 data-number="2.1.1" id="set-term-x11-fails"><span class="header-section-number">2.1.1</span> <code>set term x11</code>
+fails</h3>
+<pre><code>gnuplot&gt; set term x11
+
+Terminal type is now 'x11'
+Options are ' nopersist enhanced'
+gnuplot&gt; Expected X11 driver: /home/jcshi/Softwares/gnuplot-5.2.8/libexec/gnuplot/5.2/gnuplot_x11
+Exec failed: No such file or directory
+See 'help x11' for more details</code></pre>
+<p>It reports that it cannot find the X11 driver. We need to set an
+environment variable.</p>
+<pre><code>export GNUPLOT_DRIVER_DIR=/opt/ohpc/pub/utils/gnuplot/5.2.8/libexec/gnuplot/5.2
+gnuplot&gt; set term x11
+
+Terminal type is now 'x11'
+Options are ' nopersist enhanced'</code></pre>

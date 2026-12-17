@@ -1,0 +1,101 @@
+{{ define "main" }}
+<div class="container">
+  <header class="page-header">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px;">
+      <div>
+        <h1 class="page-title">About &amp; CV</h1>
+        <p class="page-desc">石京昶（Jingchang Shi）· 中国杭州 · 高性能计算与科学计算算法工程师</p>
+      </div>
+      <a class="btn btn-primary" href="{{ .Site.Params.cvPdf }}" target="_blank" rel="noopener">下载中文简历 (PDF) ↗</a>
+    </div>
+  </header>
+
+  <section class="home-section" style="padding-top: 8px;">
+    <div class="section-head">
+      <h2 class="section-title">Experience<span class="section-sub">工作经历</span></h2>
+    </div>
+    <ul class="timeline">
+      <li class="timeline-item">
+        <span class="timeline-date">2022.04 — Present</span>
+        <div>
+          <div class="timeline-role">高性能计算算法工程师</div>
+          <div class="timeline-org">华为杭州研究所 · 计算产品线</div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="home-section">
+    <div class="section-head">
+      <h2 class="section-title">Education<span class="section-sub">教育经历</span></h2>
+    </div>
+    <ul class="timeline">
+      <li class="timeline-item">
+        <span class="timeline-date">2014.09 — 2022.03</span>
+        <div>
+          <div class="timeline-role">博士 · 动力工程及工程热物理</div>
+          <div class="timeline-org">西北工业大学（Northwestern Polytechnical University）</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2016.10 — 2018.09</span>
+        <div>
+          <div class="timeline-role">访问博士生 · Visiting PhD Student</div>
+          <div class="timeline-org">University of Kansas · Prof. Z.J. Wang Group</div>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-date">2010.09 — 2014.06</span>
+        <div>
+          <div class="timeline-role">学士 · 飞行器动力工程</div>
+          <div class="timeline-org">西北工业大学（Northwestern Polytechnical University）</div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="home-section">
+    <div class="section-head">
+      <h2 class="section-title">Publications<span class="section-sub">学术论文 (9)</span></h2>
+    </div>
+    <ol class="pub-list">
+      <li class="pub-item">
+        <span class="pub-num">[01]</span>
+        <div><strong>J. Shi</strong>, H. Yan, Turbulence amplification in the shock wave/turbulent boundary layer interaction over compression ramp by the flux reconstruction method, <span class="pub-venue">Physics of Fluids</span>, 35 (2023) 016122. <a class="pub-doi" href="https://doi.org/10.1063/5.0134222" target="_blank" rel="noopener">DOI ↗</a></div>
+      </li>
+      <li class="pub-item">
+        <span class="pub-num">[02]</span>
+        <div><strong>石京昶</strong>, 严红, 非结构网格通量重构算法下三种紧致 WENO 限制器对比研究, <span class="pub-venue">空气动力学学报</span>, 40 (2022) 1. <a class="pub-doi" href="https://doi.org/10.7638/kqdlxxb-2021.0383" target="_blank" rel="noopener">DOI ↗</a></div>
+      </li>
+      <li class="pub-item">
+        <span class="pub-num">[03]</span>
+        <div><strong>J. Shi</strong>, H. Yan, Z.J. Wang, Flux reconstruction implementation of an algebraic wall model for large-eddy simulation, <span class="pub-venue">AIAA Journal</span>, 58 (2020) 3051–3062. <a class="pub-doi" href="https://doi.org/10.2514/1.j058957" target="_blank" rel="noopener">DOI ↗</a></div>
+      </li>
+      <li class="pub-item">
+        <span class="pub-num">[04]</span>
+        <div><strong>J. Shi</strong>, H. Yan, Z.J. Wang, Towards direct computation of aeroacoustic noise with the high-order FR/CPR method, <span class="pub-venue">2018 AIAA/CEAS Aeroacoustics Conference</span>, 2018. <a class="pub-doi" href="https://doi.org/10.2514/6.2018-4095" target="_blank" rel="noopener">DOI ↗</a></div>
+      </li>
+      <li class="pub-item">
+        <span class="pub-num">[05]</span>
+        <div><strong>J. Shi</strong>, H. Yan, Z.J. Wang, An algebraic wall-model for large eddy simulation with the FR/CPR method, <span class="pub-venue">2018 AIAA Aerospace Sciences Meeting</span>, 2018. <a class="pub-doi" href="https://doi.org/10.2514/6.2018-2092" target="_blank" rel="noopener">DOI ↗</a></div>
+      </li>
+      <li class="pub-item">
+        <span class="pub-num">[06]</span>
+        <div><strong>J. Shi</strong>, H. Yan, G. Bai, K. Lin, Effect of thermal actuator on vortex characteristics in supersonic shear layer, <span class="pub-venue">47th AIAA Fluid Dynamics Conference</span>, 2017. <a class="pub-doi" href="https://doi.org/10.2514/6.2017-4307" target="_blank" rel="noopener">DOI ↗</a></div>
+      </li>
+      <li class="pub-item">
+        <span class="pub-num">[07]</span>
+        <div><strong>石京昶</strong>, 严红, Effects of thermal actuators on turbulent structures and acoustics of Mach 1.3 jet, <span class="pub-venue">中国力学大会 2015 年会议论文集</span>, 2015.</div>
+      </li>
+      <li class="pub-item">
+        <span class="pub-num">[08]</span>
+        <div>M. Mortazavi, D.D. Knight, O.A. Azarova, <strong>J. Shi</strong>, H. Yan, Numerical simulation of energy deposition in a supersonic flow past a hemisphere, <span class="pub-venue">52nd Aerospace Sciences Meeting</span>, 2014. <a class="pub-doi" href="https://doi.org/10.2514/6.2014-0944" target="_blank" rel="noopener">DOI ↗</a></div>
+      </li>
+      <li class="pub-item">
+        <span class="pub-num">[09]</span>
+        <div><strong>石京昶</strong>, 严红, CUDA implementation of a Laplace solver, <span class="pub-venue">中国力学大会 2013 年会议论文集</span>, 2013.</div>
+      </li>
+    </ol>
+  </section>
+</div>
+{{ end }}

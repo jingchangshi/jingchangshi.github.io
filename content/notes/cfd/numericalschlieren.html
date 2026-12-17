@@ -1,0 +1,66 @@
+---
+title: "Numerical Schlieren"
+date: "2020-09-05"
+domain: "CFD"
+summary: "The flow images resulting from experiment are usually schlieren pictures giving patterns integrated along the spanwise direction. To compare..."
+math: true
+---
+
+<h1 data-number="1" id="note-on-numerical-schlieren"><span class="header-section-number">1</span> Note on Numerical Schlieren</h1>
+<p>The flow images resulting from experiment are usually schlieren
+pictures giving patterns integrated along the spanwise direction. To
+compare our numerical flow fields with experimental ones, we usually
+calculate an averaged density gradient field as</p>
+<p><span class="math display">\[
+\bar{\nabla \rho} (x, y) = \frac{1}{L_{z}} \int | \nabla \rho (x, y, z)
+| dz
+\]</span></p>
+<p>Then it is visualized using the “numerical schlieren” technique put
+forward by [1] (as a half-tone grey-scale picture with a special
+nonlinear scale).</p>
+<p>In the particular case of visualization of the flow field in the
+problem of RR/blast wave interaction the pictures given in my short note
+were not integrated along transverse coordinate. These are just <span class="math inline">\(\nabla \rho (x, y, z = 0)\)</span>. I think the
+integrated numerical schlieren are somewhat smeared probably because of
+low resolution used in my preliminary computations.</p>
+<p>So, the procedure is as follows. First, we compute the density
+gradient in plane <span class="math inline">\(z=const\)</span>:</p>
+<p><span class="math display">\[
+| \nabla \rho (x, y) | = \sqrt{(\frac{\partial \rho}{\partial x})^{2} +
+(\frac{\partial \rho}{\partial y})^{2}}
+\]</span></p>
+<p>We may then average it along <span class="math inline">\(z\)</span>
+axis if we want.</p>
+<p>Next, we determine a special non-linear scale for the above (see
+[1]). I use the following function.</p>
+<p><span class="math display">\[
+\begin{aligned} Sch(x, y) &amp;= exp( - c_{k} S(x, y) ) \\ S(x, y)
+&amp;= \frac{|\nabla \rho (x, y)| - |\nabla \rho (x, y)|_{0}}{|\nabla
+\rho (x, y)|_{1} - |\nabla \rho (x, y)|_{0}} \\ \end{aligned}
+\]</span></p>
+<p>Here <span class="math inline">\(|\nabla \rho (x, y)|_{0} = c_{0}
+|\nabla \rho (x, y)|_{max_{x, y}}, |\nabla \rho (x, y)|_{1} = c_{1}
+|\nabla \rho (x, y)|_{max_{x,z}}\)</span> and the constants are chosen
+as <span class="math inline">\(c_{0} = -0.001, c_{1} = 0.05, c_{k} =
+5\)</span>.</p>
+<p>This function is then plotted in greyscale.</p>
+<h1 data-number="2" id="reference"><span class="header-section-number">2</span> Reference</h1>
+<p>[1] Quirk JJ (1994) A contribution to the great Riemann solver
+debate. Int J Number Methods in Fluids 18: 555-574.</p>
+<h1 data-number="3" id="numerical-schlieren-macro-for-tecplot"><span class="header-section-number">3</span> Numerical Schlieren Macro for
+Tecplot</h1>
+<ol type="1">
+<li>Used in <code>Tecplot</code> to plot the numerical schlieren.</li>
+<li>Based on “Note on Numerical Schlieren”</li>
+<li>It includes
+<ol type="1">
+<li><code>NumericalSchlieren-1.mcr</code> calculates <span class="math inline">\(\nabla \rho * \nabla \rho\)</span></li>
+<li><code>NumericalSchlieren-2.mcr</code> calculates the numerical
+schlieren</li>
+<li><code>{Constant}</code> should be adjusted as needed</li>
+<li>In the formula of <code>{Sch}</code>, <code>5</code> should be
+adjusted to other values as needed.</li>
+</ol></li>
+<li>Check <a href="https://github.com/desperadoshi/Numerical_Schlieren_Macro_for_Tecplot">GitHub
+link</a></li>
+</ol>

@@ -1,0 +1,59 @@
+{{ define "main" }}
+<div class="container">
+  <header class="page-header">
+    <h1 class="page-title">{{ .Title }}</h1>
+    <p class="page-desc">{{ .Description }}</p>
+  </header>
+
+  <section class="home-section" style="padding-top: 8px;">
+    <div class="section-head">
+      <h2 class="section-title">Online Tools<span class="section-sub">在线工具</span></h2>
+    </div>
+    <div class="tools-grid">
+      <a class="tool-card" href="/tools/massifjs/index.html" target="_blank" rel="noopener">
+        <div class="tool-card-head">
+          <span class="tool-title">massif.js</span>
+          <span class="tool-badge">Launch App ↗</span>
+        </div>
+        <p class="tool-desc">Valgrind Massif 堆内存快照在线可视化工具，支持在浏览器中直接交互分析内存峰值与调用栈。</p>
+      </a>
+      <a class="tool-card" href="/misc/AskZhuJunQuestion/AskZhuJunQuestion.html" target="_blank" rel="noopener">
+        <div class="tool-card-head">
+          <span class="tool-title">PWENO / DMR Ramp Case Archive</span>
+          <span class="tool-badge">CFD Archive ↗</span>
+        </div>
+        <p class="tool-desc">非结构四边形网格双马赫反射（DMR）与 PWENO 算例可视化对比记录。</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="home-section">
+    <div class="section-head">
+      <h2 class="section-title">Research &amp; CFD Helpers<span class="section-sub">开源仓库</span></h2>
+    </div>
+    <div class="tools-grid">
+      <a class="tool-card" href="https://github.com/jingchangshi/SimpleNotesManager" target="_blank" rel="noopener">
+        <div class="tool-card-head">
+          <span class="tool-title">SimpleNotesManager</span>
+          <span class="tool-badge">GitHub ↗</span>
+        </div>
+        <p class="tool-desc">个人笔记与科研日志管理软件，支持一键生成静态检索页面与分类目录。</p>
+      </a>
+      <a class="tool-card" href="https://github.com/jingchangshi/SimpleClusterManager" target="_blank" rel="noopener">
+        <div class="tool-card-head">
+          <span class="tool-title">SimpleClusterManager</span>
+          <span class="tool-badge">GitHub ↗</span>
+        </div>
+        <p class="tool-desc">小型 HPC 计算集群管理与资源状态监控辅助脚本。</p>
+      </a>
+      <a class="tool-card" href="https://github.com/jingchangshi/Fluent_CGNS_Export" target="_blank" rel="noopener">
+        <div class="tool-card-head">
+          <span class="tool-title">Fluent_CGNS_Export</span>
+          <span class="tool-badge">GitHub ↗</span>
+        </div>
+        <p class="tool-desc">Auto-shrink CGNS file size during ANSYS Fluent running.</p>
+      </a>
+    </div>
+  </section>
+</div>
+{{ end }}

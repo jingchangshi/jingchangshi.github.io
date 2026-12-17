@@ -1,0 +1,72 @@
+{{ define "main" }}
+<div class="container">
+  <header class="page-header">
+    <h1 class="page-title">{{ .Title }}</h1>
+    <p class="page-desc">{{ .Description }}</p>
+  </header>
+
+  <div class="filter-bar">
+    <div class="filter-tabs" id="post-filter-tabs">
+      <button class="filter-tab active" data-cat="all">All ({{ len .Pages }})</button>
+      <button class="filter-tab" data-cat="HPC">HPC</button>
+      <button class="filter-tab" data-cat="CFD">CFD</button>
+      <button class="filter-tab" data-cat="Tools">Tools</button>
+      <button class="filter-tab" data-cat="Engineering">Engineering</button>
+      <button class="filter-tab" data-cat="Reading">Reading</button>
+    </div>
+    <input type="search" class="filter-input" id="post-search" placeholder="筛选文章标题...">
+  </div>
+
+  <div id="posts-archive">
+    {{- range .Pages.GroupByDate "2006" -}}
+    <section class="year-group" data-year="{{ .Key }}">
+      <h2 class="year-heading">{{ .Key }}</h2>
+      <ul class="entry-list">
+        {{- range .Pages -}}
+        <li data-cat="{{ .Params.category | default "General" }}" data-title="{{ lower .Title }}">
+          <a class="entry-row" href="{{ .RelPermalink }}">
+            <span class="entry-date">{{ .Date.Format "01-02" }}</span>
+            <span class="entry-title">{{ .Title }}</span>
+            {{- with .Params.category }}<span class="entry-tag">{{ . }}</span>{{ end }}
+          </a>
+        </li>
+        {{- end -}}
+      </ul>
+    </section>
+    {{- end -}}
+  </div>
+</div>
+
+<script>
+(function() {
+  const tabs = document.querySelectorAll('#post-filter-tabs .filter-tab');
+  const search = document.getElementById('post-search');
+  const items = document.querySelectorAll('#posts-archive li[data-cat]');
+  const groups = document.querySelectorAll('#posts-archive .year-group');
+  let activeCat = 'all';
+
+  function applyFilter() {
+    const q = (search.value || '').trim().toLowerCase();
+    items.forEach(li => {
+      const okCat = activeCat === 'all' || li.dataset.cat === activeCat;
+      const okQ = !q || li.dataset.title.includes(q);
+      li.style.display = (okCat && okQ) ? '' : 'none';
+    });
+    groups.forEach(g => {
+      const anyVisible = Array.from(g.querySelectorAll('li[data-cat]')).some(li => li.style.display !== 'none');
+      g.style.display = anyVisible ? '' : 'none';
+    });
+  }
+
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.dataset.cat;
+      applyFilter();
+    });
+  });
+  search.addEventListener('input', applyFilter);
+})();
+</script>
+{{ end }}

@@ -1,0 +1,29 @@
+---
+title: "VirtualBox"
+date: "2020-09-25"
+domain: "Tool"
+summary: "Situation: Host is Windows 10, Guest is CentOS 7. First make sure VirtualBox in Windows 10 has been given enough space. Then execute command..."
+math: false
+---
+
+<h1 data-number="1" id="increase-size-for-devmappercentos-root"><span class="header-section-number">1</span> Increase size for
+/dev/mapper/centos-root</h1>
+<p>Situation: Host is Windows 10, Guest is CentOS 7. First make sure
+VirtualBox in Windows 10 has been given enough space. Then execute
+commands to increase the size.</p>
+<ul>
+<li><code>vgdisplay</code> shows the size available to create or extend
+logical volumes.</li>
+<li>Extend the volume:
+<code>lvextend /dev/mapper/centos-root -L +2G</code>.</li>
+<li>Extend the file system:
+<code>xfs_growfs /dev/centos/root</code>.</li>
+<li>Use <code>df -h</code> to check the results.</li>
+</ul>
+<p><a href="https://serverfault.com/questions/938268/how-to-increase-the-size-for-dev-mapper-centos-root">how
+to increase the size for /dev/mapper/centos-root?</a></p>
+<p><a href="https://stackoverflow.com/questions/26305376/resize2fs-bad-magic-number-in-super-block-while-trying-to-open">resize2fs:
+Bad magic number in super-block while trying to open</a></p>
+<h1 data-number="2" id="access-shared-folder"><span class="header-section-number">2</span> Access Shared Folder</h1>
+<div class="sourceCode" id="cb1"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a aria-hidden="true" href="#cb1-1" tabindex="-1"></a>sudo usermod <span class="op">-</span>G vboxsf <span class="op">-</span>a jcshi</span></code></pre></div>
+<p>Then log out and log in for it to take effects.</p>

@@ -1,0 +1,16 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <span>© {{ now.Year }} {{ .Site.Params.author }} ({{ .Site.Params.authorEn }})</span>
+      {{- with .Site.Params.icp }}
+      <span> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">{{ . }}</a></span>
+      {{- end }}
+    </div>
+    <div class="footer-links">
+      <a href="{{ .Site.Params.github }}" target="_blank" rel="noopener">GitHub</a>
+      <a href="{{ .Site.Params.zhihu }}" target="_blank" rel="noopener">Zhihu</a>
+      <a href="mailto:{{ .Site.Params.email }}">Email</a>
+      <a href="/index.xml">RSS</a>
+    </div>
+  </div>
+</footer>
